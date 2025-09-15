@@ -15,7 +15,7 @@ exports.signup = async (req, res) => {
     const token = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, {
        expiresIn: '1h'
    });    
-    res.json(token);
+        res.json({ token }); 
 };
 
 //Login Endpoint Logic
@@ -31,5 +31,5 @@ exports.login = async(req, res) => {
    const token = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, {
        expiresIn: '1h'
    });    
-    res.json(token);
+        res.json({ token }); 
 }
