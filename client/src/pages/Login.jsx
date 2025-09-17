@@ -1,10 +1,9 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import API from "../services/api";
-import { Link } from "react-router-dom"
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -17,13 +16,14 @@ export default function Login() {
     setLoading(true);
     try {
       const res = await API.post("/auth/login", { email, password });
-     
-      localStorage.setItem("token", res.data.token);
-      navigate("/dashboard");
-      if (!res.data?.token){
-        alert("Login failed: Not Token");
+
+      if (!res.data?.token) {
+        alert("Login failed: No Token");
         return;
       }
+
+      localStorage.setItem("token", res.data.token);
+      navigate("/dashboard");
     } catch (err) {
       alert(err.response?.data?.message || "Login failed");
     } finally {
@@ -51,18 +51,26 @@ export default function Login() {
             onChange={e => setPassword(e.target.value)}
           />
         </CardContent>
-        <CardFooter className="flex justify-between">
+        <CardFooter className="flex flex-col space-y-3">
           <Button onClick={handleLogin} disabled={loading} className="w-full">
             {loading ? "Logging in..." : "Log In"}
           </Button>
-        </CardFooter>
 
-        <p className="text-sm text-center text-zinc-600 dark:text-zinc-300 mt-4">
-            Don't have an account?{" "}
-            <Link to="/signup" className="text-blue-600 hover:underline">
-                Sign Up 
+          {/* Forgot Password link */}
+          <p className="text-sm text-center text-zinc-600 dark:text-zinc-300">
+            <Link to="/reset-request" className="text-blue-600 hover:underline">
+              Forgot Password?
             </Link>
-        </p>
+          </p>
+
+          {/* Signup link */}
+          <p className="text-sm text-center text-zinc-600 dark:text-zinc-300">
+            Don&apos;t have an account?{" "}
+            <Link to="/signup" className="text-blue-600 hover:underline">
+              Sign Up
+            </Link>
+          </p>
+        </CardFooter>
       </Card>
     </div>
   );
